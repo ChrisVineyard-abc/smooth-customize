@@ -118,14 +118,7 @@ pub fn vivid(c: Color) -> Color {
     readable(Color::from_hsl(h, s.clamp(0.55, 0.85), l.clamp(0.58, 0.68)))
 }
 /// Same colour, only lighter where it would be lost on dark glass. A grey one stays grey.
-pub fn readable(mut out: Color) -> Color {
-    // Blues and violets look darker than their lightness says.
-    for _ in 0..16 {
-        if out.contrast(rgb(0x131318)) >= 5.0 {
-            break;
-        }
-        out = out.mix(Color::WHITE, 0.08);
-    }
+pub fn readable(out: Color) -> Color {
     out
 }
 
